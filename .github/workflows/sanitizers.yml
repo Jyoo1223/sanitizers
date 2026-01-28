@@ -1,0 +1,67 @@
+name: Full Sanitizer CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+
+  asan:
+    name: AddressSanitizer
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Install Clang
+      run: sudo apt-get update && sudo apt-get install -y clang
+    - name: Build with ASan
+      run: clang++ -fsanitize=address -g src/main.cpp -o app
+    - name: Run
+      run: ./app
+
+  lsan:
+    name: LeakSanitizer
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Install Clang
+      run: sudo apt-get update && sudo apt-get install -y clang
+    - name: Build with LSan
+      run: clang++ -fsanitize=leak -g src/main.cpp -o app
+    - name: Run
+      run: ./app
+
+  ubsan:
+    name: UndefinedBehaviorSanitizer
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Install Clang
+      run: sudo apt-get update && sudo apt-get install -y clang
+    - name: Build with UBSan
+      run: clang++ -fsanitize=undefined -g src/main.cpp -o app
+    - name: Run
+      run: ./app
+
+  tsan:
+    name: ThreadSanitizer
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Install Clang
+      run: sudo apt-get update && sudo apt-get install -y clang
+    - name: Build with TSan
+      run: clang++ -fsanitize=thread -g src/main.cpp -o app
+    - name: Run
+      run: ./app
+
+  msan:
+    name: MemorySanitizer
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Install Clang
+      run: sudo apt-get update && sudo apt-get install -y clang
+    - name: Build with MSan
+      run: clang++ -fsanitize=memory -g src/main.cpp -o app
+    - name: Run
+      run: ./app
