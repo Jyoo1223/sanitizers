@@ -1,16 +1,20 @@
 #include <iostream>
 #include <thread>
+#include <mutex>
 using namespace std;
 
 int counter = 0;
+mutex m;
 
 void increment() {
-    counter++;   // data race (TSan will catch)
+    m.lock();
+    counter++;
+    m.unlock();
 }
 
 int main() {
-    int* arr = new int[3];
-    arr[5] = 10; // ASan catch
+    int* arr = new int[6];
+    arr[5] = 10;
     delete[] arr;
 
     thread t1(increment);
